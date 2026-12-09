@@ -1,0 +1,21 @@
+{
+  "schema": "tdpcs-v4-config-1",
+  "version": "4.1",
+  "mode": "reuse",
+  "arms": ["tdpcs", "kraken", "blast"],
+  "cutoff_bp": 200,
+  "threads": 1,
+  "control_mode": "annotate",
+  "control_rule": "NC4_MIN3",
+  "retain": "all_evidence_scores_controls",
+  "output": "../runs/EXPLICIT_NEW_RUN",
+  "input_manifest": "EXPLICIT_SHA256_INPUT_MANIFEST.json",
+  "samples_file": "EXPLICIT_SAMPLES.tsv",
+  "policy": "EXPLICIT_POLICY.json",
+  "taxonomy": "EXPLICIT_TAXONOMY.csv",
+  "models": {
+    "tdpcs": "EXPLICIT_TDPCS_MODEL_BINDING.json",
+    "kraken": "EXPLICIT_KRAKEN2_MODEL_BINDING.json",
+    "blast": "EXPLICIT_BLASTN_MODEL_BINDING.json"
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "segment": "PORT-PA",
+  "role": "Documentary/source snapshot, not an all-data or all-database revalidation",
+  "files": [
+    {
+      "path": "revision/TDPCS_REVISION_PLAN.md",
+      "bytes": 96570,
+      "sha256": "789efa4b97a2f845ab91298091fb9f97624eb24b32d139f1b111d7885922045b",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/audit/ORIGINAL_REVIEWER_CROSSCHECK.md",
+      "bytes": 16579,
+      "sha256": "b2514bea4ec500e633f81fda17d27dc80d6744e413b2738134d5d795746b6bc7",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/manifests/reviewer_response_matrix.tsv",
+      "bytes": 36123,
+      "sha256": "fcad4f779bbdcbaec3f2866bd8b1882dbe0c1ad0abdc9e3ba24cbadc8d65c696",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_STATUS.json",
+      "bytes": 1901,
+      "sha256": "53d186c3c1a1c96e16b2cb264c25c989c471c1d69e8e4c657395e64a6228b54d",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_REUSE_ASSESSMENT.md",
+      "bytes": 19873,
+      "sha256": "43d87e606499e3ada11e21a4b6a02cc733e0f9275593af0e0e4df29c53058d5f",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_NEGCTRL_USAGE.md",
+      "bytes": 15905,
+      "sha256": "7d2a5928ad16f3d37819070c94c0218ebd6362629ca4e698ff42bbe04497baa4",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_CONSENSUS_DIFF.md",
+      "bytes": 16968,
+      "sha256": "55b159e40b11f78bc40fb44b8941d3c7fb1e40735aa8cc8e306aebe4d58b68aa",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_OUTPUT_AUDIT.json",
+      "bytes": 31355,
+      "sha256": "525bd1d760acaf48547321a2b536a64ffb3fd87dcc54a732cb8ea0575768f130",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_AUXILIARY_AUDIT.json",
+      "bytes": 87205,
+      "sha256": "6f332561d4dde6793e601960979f48d1937385e45aa8b25ff2b42214340739e4",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P1/P1_LIBRARY_INVENTORY.tsv",
+      "bytes": 49467,
+      "sha256": "eb07eb25dc1e7d9650104f585585bba0d1cd81bb8c1486abcf498c94e53754bb",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_NEGCTRL_CONCEPT.md",
+      "bytes": 40432,
+      "sha256": "9bfa41c5c903745708c63a2fd005fb172ddb1c4baabef956607352b6f669aa08",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_NEGCTRL_LOCK_DRAFT.json",
+      "bytes": 36539,
+      "sha256": "57748542e56cf6b706be9823400040dc94ed3ce892c422b9dbe3d4bb7041c548",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_STATUS.json",
+      "bytes": 1927,
+      "sha256": "1d9843bd32bebdd62ad2cd82ca3546ba13d4066675c81db9d0d6284626db501c",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_REVIEW1.md",
+      "bytes": 14620,
+      "sha256": "82ef08877deed4c8cc4cd1df8db09a9f464552d1dd8ebbcf62d18ca0c612b7b5",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_REVIEW2.md",
+      "bytes": 15634,
+      "sha256": "ab05f2aa53ddbfc3fa3f9ec242e6405494ff44c6433d8e7287f80682753e25d7",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P2/P2_LOCK_FROZEN.sha256",
+      "bytes": 2216,
+      "sha256": "fb98bacbc85edf033608cdf88f603ee80e6fe7d7f142c3671c7f9ab2cfbe1da1",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/P3_RESULTS.md",
+      "bytes": 24466,
+      "sha256": "28acecaed56d636b584bb5c6d10956720f08bb766a841a127d55f3b24a2f70c4",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/P3_STATUS.json",
+      "bytes": 6563,
+      "sha256": "b7c07fad8de1b885a35dcfe0ce922b9f8ec4d3e95ae5512873eb01d507981bd7",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/P3_LOCK_FINAL.json",
+      "bytes": 45367,
+      "sha256": "1ec16d8a747e2515e0f1354d3c1ba58eb35ab8d3f49d64da8bd68d939fa3f951",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/P3_RUN_RECEIPT.json",
+      "bytes": 28036,
+      "sha256": "a42e58d868f60578e2dc666b2505b1ecfc8d2c9c7b392ef68e7b55b48fb276f2",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/P3_OUTPUTS.sha256",
+      "bytes": 10182,
+      "sha256": "f3fda454ec0e2b737ab4e53cd0dbe02df44cdb371378ba7a944d3074b2bd0e1f",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/analysis/P3_CODE_REVIEW.md",
+      "bytes": 4834,
+      "sha256": "124c4155cf754565f8206d69470fdb042a36600d1decba63cd6eb2345ed9cb84",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/analysis/p3_negctrl_analysis.py",
+      "bytes": 32381,
+      "sha256": "dbe9226ede210b141a78cc3831ca5507a6843244a57fd1def713b5a512a91d3e",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/analysis/preflight.py",
+      "bytes": 15835,
+      "sha256": "edd99a47402d1fc0d8fb3dd23cf28502e1ddf2f2f568d61f3e065cee7f826bba",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/analysis/test_adapter.py",
+      "bytes": 10292,
+      "sha256": "1588b64168e7f64d3dd035a7764db2ea58a60daee8d05889191e762b7b92f3ff",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/STATUS.json",
+      "bytes": 6563,
+      "sha256": "b7c07fad8de1b885a35dcfe0ce922b9f8ec4d3e95ae5512873eb01d507981bd7",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/RUN_RESULT.json",
+      "bytes": 17728,
+      "sha256": "24bbf01133f82cf1ef6ce29503f0703c4037880463221566c562e79e1024b9b9",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/INPUT_AND_FOLD_GATES.json",
+      "bytes": 586085,
+      "sha256": "bd4f681fa5654b04ffb0b22d73775b6f24a2156143d9f49ec1aecf943d50584b",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/ADAPTER_INPUT_GATES.json",
+      "bytes": 17611,
+      "sha256": "ea04b02301d8b7f26313e84a93c136011e2828764de5c07608c49870e87de992",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/COMPLETENESS_AUDIT.json",
+      "bytes": 45492,
+      "sha256": "eb655f0e1f30147490e3d58d05ef669d0e533128b1911e919e1173cb05f0f755",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/port/P3/results/REPORTING_SCOPE.json",
+      "bytes": 753,
+      "sha256": "6719c4b26cdd19b360aff62c4ce3a69149e6241b9d138d2035cd8f6b46b213ca",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/decisions/FROZEN_PROTOCOL.md",
+      "bytes": 29542,
+      "sha256": "f3dd00764773d14b7ddaa49f086e2f40fb5b7d00a60d958bc18901f8907a02a8",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/decisions/VERSION_DECISION.md",
+      "bytes": 23754,
+      "sha256": "83150be69a323180e3e08964da8ccce85740bc3d15263a97ebb9b5f9d337e862",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/decisions/SEGMENT06_SCIENTIFIC_DECISIONS.md",
+      "bytes": 16400,
+      "sha256": "390f57375506f495054ffcfa4c89b37230aec926ce16a5244426b4e9eb7d020e",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/decisions/WP7_S16C/S16C_FINAL_LOCK_v2.json",
+      "bytes": 105375,
+      "sha256": "d24253d337bd086e7a44b9411a2fb9a88497f5b1039a907636c8efc1cf4b66cb",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/decisions/WP7_S16C/CURRENT_BINDING.json",
+      "bytes": 2332,
+      "sha256": "9aed72bec4a0264633d72f37f3025f9d3e4c7a2f8c30725bed5ad2f80e178204",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/wp7/s16c_curve/RESULTS_SUMMARY.md",
+      "bytes": 5320,
+      "sha256": "89955867a084a524af0e588356f0c803fefa6a544728ea3846c0f6112ae8934f",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/wp7/s16c_curve/PROVENANCE.json",
+      "bytes": 59576,
+      "sha256": "b1ee5bd70db7b2d6fb359db1a974b8b5fa72272cc013d910430fce2e0e40743c",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/wp8/merge_s15/README.md",
+      "bytes": 2885,
+      "sha256": "3a9757b0aabe387677ad031e820f81a8640e06c9d2c9eaac06a972727037f3c2",
+      "role": "source_only_no_execution"
+    },
+    {
+      "path": "revision/wp8/merge_s15/COMPARISON_DESIGN.json",
+      "bytes": 601,
+      "sha256": "ce39c5934e21cc5e501fdf385c61300401a33333b72e7934d0ca55f0f5c2c06c",
+      "role": "source_only_no_execution"
+    }
+  ]
+}

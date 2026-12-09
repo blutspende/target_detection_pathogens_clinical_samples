@@ -1,0 +1,48 @@
+{
+  "segment": "PORT-PA",
+  "scope": "Documentation, inventory and existing-source consistency only; no pipeline, project imports, classifications, model fits, real-data evaluation or test suite executed",
+  "checks": {
+    "branch_port_v4x": true,
+    "baseline_HEAD_before_document_commit": true,
+    "source_revision_HEAD_unchanged": true,
+    "file_union_unique_3637": true,
+    "commits_unique_168": true,
+    "commit_set_matches_pinned_git_log": true,
+    "commit_file_change_count_3807": true,
+    "every_changed_revision_file_has_history": true,
+    "touched_file_count_3624": true,
+    "valid_actions_reasons": true,
+    "every_change_decision_matches_file_decision": true,
+    "module_test_config_unique_458": true,
+    "module_decisions_match_file_decisions": true,
+    "python_AST_static_parse_no_execution": true,
+    "all_group_counts_match": true,
+    "markdown_group_counts_match": true,
+    "six_main_documents_present": true,
+    "local_markdown_links_resolve": true,
+    "balanced_code_fences": true,
+    "40_documentary_source_hashes_unchanged": true,
+    "P3_adverse_result_preserved": true,
+    "tracked_source_code_unchanged": true,
+    "no_untracked_outside_docs_port": true,
+    "staged_whitespace_clean": true,
+    "staged_paths_only_docs_port": true,
+    "staged_artifact_count_15": true
+  },
+  "all_passed": true,
+  "check_count": 26,
+  "missing_links": [],
+  "inventory_counts": {
+    "commits": 168,
+    "commit_file_changes": 3807,
+    "inventory_paths": 3637,
+    "revision_net_changed_vs_base": 3624,
+    "revision_touched_paths": 3624,
+    "module_test_config_files": 458
+  },
+  "source_documents_verified": 40,
+  "intermediate_check_corrections": [
+    "Revision touched-path count corrected to nonempty commit histories (3624); union also includes 13 unchanged/V35-only paths.",
+    "Markdown group count comparison accepts German thousands separator 3.159."
+  ]
+}

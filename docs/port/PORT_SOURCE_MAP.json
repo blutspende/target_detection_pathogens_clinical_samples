@@ -1,0 +1,170 @@
+[
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/evidence.py",
+    "source_sha256": "d4751262c7ecd19de06e0fa7c913515e27fd77791fff289e3b9e83404a8bbe8e",
+    "target": "scripts/evidence.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/kraken_selection.py",
+    "source_sha256": "62e3a31d6383f3d4d79111cb486731cf35abe75b651ae381d8d17eaa4ed5b135",
+    "target": "scripts/kraken_selection.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/sample_taxon_features.py",
+    "source_sha256": "f6a07ecf0745885e7a45717cfe8560fc0b40ee860708f22c878b27d916cd4752",
+    "target": "scripts/sample_taxon_features.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/lib/model_validation.R",
+    "source_sha256": "dc22f3ea63f64b9393b5426a792c5e825f62a7166c15df6d9186c261fc478f47",
+    "target": "R/lib/model_validation.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/train_glmm.R",
+    "source_sha256": "68280d8e8605f375604b8f165bd4d27a815c9e52d459e470a9c315fcf916f608",
+    "target": "R/train_glmm.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/run_glmm.R",
+    "source_sha256": "507740e70ece2c5e471b751821f329e505b028cf7786f98835a56599986dd844",
+    "target": "R/run_glmm.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/detect_dynamic_cutoff.R",
+    "source_sha256": "2f3eba9ce339b0c3313c7a3d5c95b8f1e0bceb501504d3819c44e82503ef2296",
+    "target": "R/detect_dynamic_cutoff.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/detect_dynamic_cutoff_v2.R",
+    "source_sha256": "81d5eccc6a19fe0bc239fa77813e397fcabb0f54b1f5260af92a2ef99a34eae0",
+    "target": "R/detect_dynamic_cutoff_v2.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/detect_dynamic_cutoff_revision.R",
+    "source_sha256": "3d555ecb11e2c8a7b71d051a041eaf0392d243bd8dd3f3b1972c406a4455cec0",
+    "target": "R/detect_dynamic_cutoff_revision.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/runtime_info.R",
+    "source_sha256": "a6817db9589ef6f4df51779b3cc0f7763a041e9d73ade5a459f436526cf2c601",
+    "target": "R/runtime_info.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/check_model_contract.R",
+    "source_sha256": "131e9f457ad3eb992eb96675c5f80a9548cf76833c3c87d122456e032a043cc4",
+    "target": "R/check_model_contract.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/R/reduce_parameters.R",
+    "source_sha256": "9a110831600ae9f333a1e82a3250fd819866d9f4ea2e0ef6d5923d41b34e9bb0",
+    "target": "R/reduce_parameters.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/analysis_projection.py",
+    "source_sha256": "67d7fbfed950110de2b253d43eee6a805175935a2346339921425566697dfb10",
+    "target": "scripts/analysis_projection.py",
+    "change": "pure definitions extracted: Scope,project,abundance_calls,select_abundance"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/tdpcs_revision.py",
+    "source_sha256": "6c7aeff0901c2f6ae491dccbc53511930071d048c9f22bf52df286574870cec4",
+    "target": "scripts/acquisition_v4.py",
+    "change": "pure definitions extracted: fastq_records,_prepare_reads"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/compatibility.py",
+    "source_sha256": "46b5cdba8aaac5003b69f970b88136a5627524d38d2d1788d016cce2dc6554a5",
+    "target": "scripts/compatibility.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_kraken_selection.py",
+    "source_sha256": "439ed9b92dbb1c9c1da684708f30b707aeab8560c0ef0f4ed642f259067d9c3c",
+    "target": "tests/test_kraken_selection.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_evidence.py",
+    "source_sha256": "010a02da18920bc89f59021085c4dabb3541731965a7049502dc9036c089741b",
+    "target": "tests/test_evidence.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_features.py",
+    "source_sha256": "40164e8625fb7144c37293df3d4c2796396bbe30810ba8f2fa1e248282820587",
+    "target": "tests/test_features.py",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_nested_glmm_arms.R",
+    "source_sha256": "5022c58d711f205629791e932b3d1dcaa06c9812544954bbcef43a00c2b1800e",
+    "target": "tests/test_nested_glmm_arms.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_model_validation.R",
+    "source_sha256": "8e9e9761b30a8a3aea03fcfcd82831b02a6212ea2a2f4cbf21eb64cdceb948d3",
+    "target": "tests/test_model_validation.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_review_fit_acceptance.R",
+    "source_sha256": "8f1fc35f12ebee4f21d2a074fdd811fcdc3f502c4725b979a8cd445bff623244",
+    "target": "tests/test_review_fit_acceptance.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/direct_prediction_oracle.R",
+    "source_sha256": "b87f3517bc86e0f413ae2f5423f0e07e24e43d136daa78b238f842a06b50367f",
+    "target": "tests/direct_prediction_oracle.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/tests/test_segment05_glmm.R",
+    "source_sha256": "5dce2aa18451b653661cfde5bf0355cba2b0f20032ef9631696e07149f592c91",
+    "target": "tests/test_segment05_glmm.R",
+    "change": "port; see git diff and PORT_SOURCE_MAP.json"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/revision/port/P3/analysis/p3_negctrl_analysis.py",
+    "source_sha256": "dbe9226ede210b141a78cc3831ca5507a6843244a57fd1def713b5a512a91d3e",
+    "target": "scripts/report_v4.py",
+    "change": "P3 pure analysis/reporting; configured root/output; no historical main"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/revision/port/P2/P2_FIX_CHECKS.py",
+    "source_sha256": "42a45cce24882e3e4d752576c4ba2800596f5a4a43fd1cef5b2f41eb3352f143",
+    "target": "tests/fixtures/p2_oracles.py",
+    "change": "pure definitions extracted: synthetic_checks"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/revision/port/P3/analysis/test_adapter.py",
+    "source_sha256": "1588b64168e7f64d3dd035a7764db2ea58a60daee8d05889191e762b7b92f3ff",
+    "target": "tests/test_p3_adapter.py",
+    "change": "12 original synthetic adapter tests; copied local oracle definitions"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/wp4_statistics_s07i.py",
+    "source_sha256": "fde8f9f6f76c5d4d68a6203141e1b2de3e6a1e0d9b56cd29b21ebbc0d7ddf979",
+    "target": "tests/fixtures/ci_oracles.py",
+    "change": "pure definitions extracted: metrics,paired_cluster_ci"
+  },
+  {
+    "source": "/home/tdinse/publications_timo/publication1_tdpcs/publ_pipeline_v3.1_TDPCS_revision/scripts/wp4_c01_evaluate_s07s.py",
+    "source_sha256": "b85ec6ce29a50c6ca7622873cb375750e710fedd7a0df667f8cf9d559f33be6b",
+    "target": "tests/fixtures/interval_oracle.py",
+    "change": "pure definitions extracted: interval"
+  }
+]

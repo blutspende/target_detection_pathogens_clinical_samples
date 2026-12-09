@@ -1,0 +1,5 @@
+args <- commandArgs(FALSE)
+script <- sub('^--file=','',grep('^--file=',args,value=TRUE))
+source(file.path(dirname(normalizePath(script)),'lib/model_validation.R'))
+if(!requireNamespace('jsonlite',quietly=TRUE))stop('Missing jsonlite; no installation attempted')
+cat(jsonlite::toJSON(model_runtime(),auto_unbox=TRUE))

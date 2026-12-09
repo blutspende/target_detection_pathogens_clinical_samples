@@ -1,0 +1,22 @@
+#!/usr/bin/env Rscript
+args <- commandArgs(TRUE)
+if (length(args)!=7L) stop("Usage: train_glmm.R features.csv truth.csv design.csv spec.json model.rds outer_predictions.csv metrics.json")
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE))
+source(file.path(dirname(normalizePath(script)), 'lib', 'output_guard.R'))
+port_guard(args[5:7], script)
+source(file.path(dirname(normalizePath(script)), "lib", "model_validation.R"))
+if (!requireNamespace("jsonlite",quietly=TRUE)) stop("Missing jsonlite; no automatic installation")
+if (any(file.exists(args[5:7]))) stop("Refusing existing output artifacts")
+spec <- jsonlite::fromJSON(args[4],simplifyVector=TRUE)
+result <- train_nested(read_revision_csv(args[1]),read_revision_csv(args[2]),read_revision_csv(args[3]),spec)
+result$package$source_files <- as.list(tools::md5sum(args[1:4]))
+result$package$source_checksum_algorithm <- "MD5 (artifact linkage, not original integrity guard)"
+code_root <- normalizePath(file.path(dirname(script),".."))
+result$package$code_commit <- system2("git",c("-C",shQuote(code_root),"rev-parse","HEAD"),stdout=TRUE)
+result$package$code_dirty <- system2("git",c("-C",shQuote(code_root),"status","--porcelain"),stdout=TRUE)
+saveRDS(result$package,paste0(args[5],".writing"))
+write.csv(result$predictions,paste0(args[6],".writing"),row.names=FALSE,na="")
+jsonlite::write_json(list(metrics=result$metrics,folds=result$package$folds,
+  final_threshold_source=result$package$final_threshold_source),paste0(args[7],".writing"),auto_unbox=TRUE,pretty=TRUE,na="null")
+for (i in 5:7) if (!file.rename(paste0(args[i],".writing"),args[i])) stop("Artifact rename failed")
+cat("Completed nested sample-taxon evaluation; final-fit performance not reported.\n")

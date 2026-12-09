@@ -1,0 +1,13 @@
+#!/usr/bin/env Rscript
+args <- commandArgs(TRUE)
+if (length(args)!=3L) stop("Usage: run_glmm.R features.csv explicit_model.rds predictions.csv")
+script <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value=TRUE))
+source(file.path(dirname(normalizePath(script)), 'lib', 'output_guard.R'))
+port_guard(args[3], script)
+source(file.path(dirname(normalizePath(script)), "lib", "model_validation.R"))
+if (!file.exists(args[2]) || dir.exists(args[2])) stop("One explicit model artifact required")
+if (file.exists(args[3])) stop("Refusing existing predictions")
+result <- predict_package(readRDS(args[2]),read_revision_csv(args[1]))
+write.csv(result,paste0(args[3],".writing"),row.names=FALSE,na="")
+if (!file.rename(paste0(args[3],".writing"),args[3])) stop("Prediction rename failed")
+cat("Completed sample-taxon predictions, probabilities and locked thresholds retained.\n")

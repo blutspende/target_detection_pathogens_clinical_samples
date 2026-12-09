@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Revision-v4.1
+Comment=Headless CLI only; desktop installation unsupported
+NoDisplay=true
+Exec=false

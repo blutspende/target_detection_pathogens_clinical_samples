@@ -1,0 +1,89 @@
+{
+  "segment": "PORT-PA",
+  "status": "PHASE_A_READY",
+  "commit": "c1ef2573dee48aa45532f89e804eeb8d9f3f534d",
+  "files": [
+    "publ_pipeline_v4x_port_wt/docs/port/COMMIT_FILE_CHANGES.tsv",
+    "publ_pipeline_v4x_port_wt/docs/port/COMMIT_INVENTORY.tsv",
+    "publ_pipeline_v4x_port_wt/docs/port/DECISION_SOURCE_INDEX.tsv",
+    "publ_pipeline_v4x_port_wt/docs/port/FILE_INVENTORY.tsv",
+    "publ_pipeline_v4x_port_wt/docs/port/GAP_PLAN.md",
+    "publ_pipeline_v4x_port_wt/docs/port/IMPROVEMENT_PROPOSALS.md",
+    "publ_pipeline_v4x_port_wt/docs/port/INVENTORY_SUMMARY.json",
+    "publ_pipeline_v4x_port_wt/docs/port/MODULE_TEST_CONFIG_INDEX.tsv",
+    "publ_pipeline_v4x_port_wt/docs/port/NEGCTRL_LOGIC.md",
+    "publ_pipeline_v4x_port_wt/docs/port/PA_VALIDATION.json",
+    "publ_pipeline_v4x_port_wt/docs/port/PORT_COMPARISON.md",
+    "publ_pipeline_v4x_port_wt/docs/port/PORT_DECISIONS.md",
+    "publ_pipeline_v4x_port_wt/docs/port/RERUN_ASSESSMENT.md",
+    "publ_pipeline_v4x_port_wt/docs/port/SOURCE_EVIDENCE.md",
+    "publ_pipeline_v4x_port_wt/docs/port/SOURCE_MANIFEST.json",
+    "publ_pipeline_v4x_port_wt/docs/port/PA_STATUS.json",
+    "revision/port/PA/PA_STATUS.json"
+  ],
+  "phase_b_scope": [
+    "B00: Freeze PA, pinned revision sources and P1/P2/P3 references in new PORT artifacts.",
+    "B01-B02: Version 4.0 / Revision-v4.0, portable explicit CLI/config, strict PORT write paths and resource guards.",
+    "B03-B05: Taxid evidence core, independent Kraken/BLAST/Dual arms, read-only reuse migration, separate compatible model/OOF/deployment artifacts.",
+    "B06: Mandatory unchanged NC4_MIN3 control comparison per arm, explicit baseline/gate/filtered call/reasons; missing controls not_evaluable.",
+    "B07-B08: Exact EPI2ME-common/native semantics, full background/recall/NA/grid reporting and validated existing five-cutoff evidence.",
+    "B09: Synthetic scientific oracles and integrated E2E tests without real-data classification.",
+    "B10: Separately authorized 48-library reuse regression reproducing P3 including adverse outcomes; no new classification/fits for unchanged semantics.",
+    "B11: Documented offline release candidate; technical completion separate from unsupported production/superiority claims.",
+    "Implement low-runtime proposals I01-I08; no silent new filter, retraining policy or best-result selection."
+  ],
+  "open_for_timo": [
+    "Additional scope authorization only: new concept/lock/validation for an alternative production control rule (recommended I09); NC4_MIN3 itself is not suitable for general production release based on P3.",
+    "Optional separate methods scope I10/I11: alignment/conflict features or controlled host-pass ablation, with prespecified validation and resource plan.",
+    "Independent dataset/additional reproducible long-read comparators I12 if broader scientific claims are required; availability and effort UNKLAR.",
+    "Any fresh real FASTQ/tool benchmark or heavy acquisition requires a separate explicit segment authorization and suitable resources; no full rerun is indicated for current reuse scope."
+  ],
+  "commit_scope": "The commit field identifies the complete Phase-A document/inventory package. This identical status copy is tracked in a subsequent PORT-A status-only commit to avoid a self-referential commit hash.",
+  "technical_implementation_complete": false,
+  "scientific_superiority_supported": false,
+  "production_release": "NC4_MIN3 general veto / EPI2ME-superiority release not supported by P3; technical integration and transparent benchmark comparison remain planned.",
+  "rerun_assessment": "No complete new acquisition needed for unchanged taxid evidence, separated arms, NC4_MIN3 and comparison logic. Existing outputs suffice; later bound reuse validation required.",
+  "evidence": {
+    "revision_head": "48f0b61e2367723ce16b67a1298d2fdde6cd21af",
+    "v35_snapshot": "fbf2edbdf6b1f7b0c7a8d1f4279fb72193aaf2d5",
+    "revision_commits": 168,
+    "revision_net_changed_files": 3624,
+    "P3_status": "RESULTS_COMPLETE",
+    "P3_advantage_common": "nein",
+    "P3_advantage_native": "nein",
+    "P3_primary_dual_recall_c4_c5_percent_before_after": [
+      42.61,
+      1.14
+    ],
+    "P3_c5_recall_percent_NC4_all_arms": 0,
+    "P3_result_source": "revision/port/P3/P3_RESULTS.md; results/STATUS.json; primary_frozen_ge200/METRICS_CI.tsv/json"
+  },
+  "validation": {
+    "document_checks_passed": 26,
+    "source_documents_hash_verified": 40,
+    "git_whitespace_check": "PASS",
+    "project_test_suites_executed": false,
+    "pipeline_runs": 0,
+    "classifications": 0,
+    "model_fits": 0,
+    "real_data_evaluation": false,
+    "network_access": false
+  },
+  "documents_sha256": {
+    "docs/port/COMMIT_FILE_CHANGES.tsv": "842a2b622cf7c726092b53dfa6d0a11208fcddf9ed52f66c47e24ba8f9864677",
+    "docs/port/COMMIT_INVENTORY.tsv": "4ccd6060ee6bd3e20506aea24f360a92882d5100d08ff0744370cd391d47660f",
+    "docs/port/DECISION_SOURCE_INDEX.tsv": "f414fe18b618a2d1b097582ae363531ad568e8c0cb012509a069524f4b5ffdf3",
+    "docs/port/FILE_INVENTORY.tsv": "44abe588b313564a1f2fcc82bac20f93cf5f356584177505f0c16806a43719d4",
+    "docs/port/GAP_PLAN.md": "2a6ebb989844ee8b1e36c1252d98f9eda7978a6beb74e80e7d5243d4089b7b08",
+    "docs/port/IMPROVEMENT_PROPOSALS.md": "e9193d00967c0e998aa1cb820ddfa61c911b0e9a3a500b238339cb3e0ff1b071",
+    "docs/port/INVENTORY_SUMMARY.json": "ce7015c041575c0442056b331fc9b78c8737c2a9a1521b8269f3ecd206019119",
+    "docs/port/MODULE_TEST_CONFIG_INDEX.tsv": "4cfbf6988811d3a07a2a80fe1300871be8641c0342a5daa45038c36c4231f2ec",
+    "docs/port/NEGCTRL_LOGIC.md": "0cf24461865f43d592fdc97524a5b6aa3b53e1ae7679a80ea8562dbb9f5afdae",
+    "docs/port/PA_VALIDATION.json": "6514a7adcbd52f9263754e08c18a269e0141c197e1b193c8ece7db956e506936",
+    "docs/port/PORT_COMPARISON.md": "636a304258358e24440fed4a3208586286670352937372966f8866c954ba61af",
+    "docs/port/PORT_DECISIONS.md": "98041aa9bfd24aa43b05616490ab5da94aecbefe9baa601e7e68bebad62920f7",
+    "docs/port/RERUN_ASSESSMENT.md": "c5bf8a1caa2b620eac70069f413f33dbc3f44c866f22468df812f91b9dda73ba",
+    "docs/port/SOURCE_EVIDENCE.md": "23fc18b067cc8047878ffa56569cf862e16c499aaefa78c9bf9dfbd6778a9c0b",
+    "docs/port/SOURCE_MANIFEST.json": "f3b8d457bd9c3599078b6356c13ad887e1b5cac24e0f44d3aa490bd1c05a5b40"
+  }
+}

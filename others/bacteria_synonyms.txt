@@ -1,0 +1,13 @@
+Escherichia coli,E. coli,Escherichia Coli,Esch. coli,Mutant Escherichia,Uncultured Escherichia,Escherichia sp.,Escherichia coli O157:H7
+Staphylococcus aureus,Staph. aureus,Staphylococcus Aureus
+Faecalibacterium prausnitzii,Faecalibacterium sp.,Faecalicatena sp.
+Salmonella enterica,Salmonella enterica
+Fusobacterium nucleatum,Fusobacterium sp.
+Limosilactobacillus fermentum,Lactobacillus fermentum,Lactobacillus sp.
+Clostridiales bacterium,Clostridium sp.,Clostridioides difficile,Clostridium difficile,Clostridium innocuum,Clostridium symbiosum
+Akkermansia muciniphila,Akkermansia sp.
+Bacteroides fragilis,Bacteroides sp.
+Bifidobacterium adolescentis,Bifidobacterium sp.
+Roseburia hominis,Roseburia sp.
+Veillonella rogosae,Veillonella sp.
+Prevotella corporis,Prevotella sp.

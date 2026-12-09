@@ -1,0 +1,9 @@
+# Historical naming and reuse adapter
+
+The sole historical combined-arm identifiers `dual` and `dual_glmm` map to public `tdpcs` and `tdpcs_glmm` (display TDPCS). `kraken` displays Kraken2-Arm; `blast` displays BLASTn-Arm. The mapping is implemented in `scripts/legacy_adapter/__init__.py`. It changes method/arm identifiers at the import/export boundary, not the original source bytes, contract payloads, hashes or filesystem paths. Ordinary words such as “residual” are unchanged.
+
+The P3 hash/ID/fold validator and frozen table calculator are isolated in `scripts/legacy_adapter/`. Their historical schema keys remain necessary to read the locked source data. Regression retains those intermediate tables under `adapter_raw/` as auditable adapter artifacts. Public `results/`, `NC_ANNOTATIONS.tsv`, P4 tables and the target trade-off report use current method identifiers. Raw provenance paths are literal real paths and retain historical spellings.
+
+Generic retained import normalizes only the source arm when checking available evidence. Historical feature and model contracts remain unsigned-by-the-port original objects; the adapter compares their normalized arm plus unchanged scope, taxonomy, source-search ID, candidate keys and every numerical feature against the new port contract. It never accepts a contract merely because its name maps. Predictions are normalized only after verification. New model packages and new acquisition use current identifiers exclusively.
+
+`docs/port/` Phase-A files, `PORT_SOURCE_MAP.json`, and the inherited run log/YAML/TODO are historical source evidence. Their version 4.0 plan and quoted historical names do not describe the 4.1 public interface. The source naming exception also applies to the isolated adapter tests and frozen oracle fixtures. No historical run permission is inherited.

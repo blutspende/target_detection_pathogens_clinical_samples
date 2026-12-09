@@ -1,0 +1,104 @@
+{
+  "base": "dea68b3",
+  "revision_head": "48f0b61e2367723ce16b67a1298d2fdde6cd21af",
+  "v35_snapshot": "fbf2edbdf6b1f7b0c7a8d1f4279fb72193aaf2d5",
+  "commits": 168,
+  "commit_file_changes": 3807,
+  "inventory_paths": 3637,
+  "revision_tree_files": 3633,
+  "v35_tree_files": 31,
+  "revision_net_changed_vs_base": 3624,
+  "revision_touched_paths": 3624,
+  "revision_vs_v35": {
+    "nur_v35": 4,
+    "nur_revision": 3606,
+    "identisch": 10,
+    "verschieden": 17
+  },
+  "groups": {
+    "G01": {
+      "paths": 12,
+      "actions": {
+        "anpassen": 12
+      }
+    },
+    "G02": {
+      "paths": 12,
+      "actions": {
+        "anpassen": 7,
+        "verwerfen": 1,
+        "übernehmen": 4
+      }
+    },
+    "G03": {
+      "paths": 5,
+      "actions": {
+        "anpassen": 5
+      }
+    },
+    "G04": {
+      "paths": 8,
+      "actions": {
+        "anpassen": 8
+      }
+    },
+    "G05": {
+      "paths": 119,
+      "actions": {
+        "anpassen": 119
+      }
+    },
+    "G06": {
+      "paths": 22,
+      "actions": {
+        "anpassen": 22
+      }
+    },
+    "G07": {
+      "paths": 15,
+      "actions": {
+        "anpassen": 15
+      }
+    },
+    "G08": {
+      "paths": 13,
+      "actions": {
+        "anpassen": 13
+      }
+    },
+    "G09": {
+      "paths": 31,
+      "actions": {
+        "anpassen": 31
+      }
+    },
+    "G10": {
+      "paths": 216,
+      "actions": {
+        "anpassen": 216
+      }
+    },
+    "G11": {
+      "paths": 21,
+      "actions": {
+        "verwerfen": 20,
+        "übernehmen": 1
+      }
+    },
+    "G12": {
+      "paths": 3159,
+      "actions": {
+        "verwerfen": 3159
+      }
+    },
+    "G13": {
+      "paths": 4,
+      "actions": {
+        "verwerfen": 4
+      }
+    }
+  },
+  "module_test_config_files": 458,
+  "decision_paths": 2123,
+  "method": "Pinned git log --name-status --diff-merges=first-parent and git ls-tree blob/mode comparison; AST/static text only; no project imports, tests or pipeline execution."
+}
