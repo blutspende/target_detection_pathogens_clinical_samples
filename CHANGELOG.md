@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* Pin the tested Python/R dependencies, add explicit installation and environment checks, and document model/reference availability.
+* Add offline demos with checked outputs, including actual classifiers on small artificial references.
+* Allow explicit input, address-space and time budgets while preserving defaults, input checks and inherited process limits; record the effective memory cap.
+* Keep runtime scratch files and cooperative locks inside the checkout; fix the main shell wrapper's executable permission.
+* Remove historical root logs/work notes; retain provenance under `docs/port/` and add MIT licensing and citation metadata.
+
 ## 4.1 — Revision-v4.1
 
 * Portable configured controller, hash/ID/fold gates, guarded output roots and bounded resource accounting.

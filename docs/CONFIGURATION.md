@@ -1,4 +1,4 @@
-# Revision-v4.1 configuration
+# Configuration
 
 `config/reuse.example.json` shows the public JSON shape. The controller rejects unknown keys, old release versions, duplicate arms, cutoffs outside 100/150/200/300/500, existing outputs and thread counts outside 1–4. A plan resolves and checks paths without creating outputs or starting tools. Schemas remain versioned independently from the release.
 
@@ -14,6 +14,8 @@ A deployment binding declares `kind: "deployment"`, `fit_role: "all_data_deploym
 
 `benchmark` requires a `benchmark` object containing `project_root`, `science_lock`, `science_lock_sha256`, `manifest`, `p4_lock`, `p4_lock_sha256`, `p3_results`, `p4_results`, `k41_results`. The local fully bound B41 configuration is in `revision/port/B41/reuse_regression_config.json` relative to the project root. This is a read-only replay of frozen inputs, not a workflow launch.
 
-Runtime policy: nice 10, one BLAS/OpenMP thread, at most four classifier threads, 15,000,000,000-byte address-space cap and 1,740-second invocation limit. No network or installation code is included. Per-stage wall/CPU/peak-RSS records explain whether peak RSS is per child or the parent lifetime high-water mark. Control acquisition is measured once per library; no unmeasured classifier-cost savings are claimed.
+Runtime defaults: nice 10, one BLAS/OpenMP thread, at most four classifier threads, 3,000,000,000 bound-input bytes, 15,000,000,000-byte process address space and 1,740 seconds per invocation. The optional `resources` object explicitly changes the three byte/time budgets for reuse, inference and training; see [resource settings and compatibility](RESOURCE_LIMITS.md). Requested and effective limits are recorded. The pipeline does not install software or access the network; installation is a separate explicit step. Per-stage wall/CPU/peak-RSS records distinguish child and parent measurements. Control acquisition is measured once per library.
 
 The full frozen benchmark profile requires all three arms and the 200-bp primary cutoff; it also replays the locked secondary cutoffs. Single-arm execution uses `reuse`/`infer`. Benchmark annotations include both optional decisions; `control_mode` and `control_rule` explicitly select the final-call column without changing any baseline.
+
+For complete locally runnable configurations, generate the [demos](DEMO.md). Reference sources, model-binding requirements and current study-model availability are documented in [resources](RESOURCES.md).

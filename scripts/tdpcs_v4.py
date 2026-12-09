@@ -11,12 +11,12 @@ import shutil
 import sys
 import time
 from guard_v4 import (ROOT, VERSION, NAME, demand, new_output, atomic_json, table,
-                      Bound, limits, run_lock, sha, identity, now, unique)
+                      Bound, limits, run_lock, sha, identity, now, unique, resource_settings, DEFAULT_RESOURCES)
 from contracts_v4 import ARMS, CUTS, binary
 
 TOP = {'control_rule', 'p4_lock', 'p4_lock_sha256', 'schema', 'version', 'mode', 'output', 'threads', 'arms', 'cutoff_bp', 'control_mode',
        'input_manifest', 'samples_file', 'policy', 'taxonomy', 'models', 'acquisition',
-       'training', 'benchmark', 'report', 'retain', 'environment'}
+       'training', 'benchmark', 'report', 'retain', 'environment', 'resources'}
 PATHS = ('p4_lock', 'input_manifest', 'samples_file', 'policy', 'taxonomy', 'output')
 
 
@@ -39,6 +39,10 @@ def resolve_config(argv=None, environ=None):
     demand(isinstance(conf, dict) and not set(conf)-TOP, 'unknown config keys: ' + str(set(conf)-TOP))
     demand(conf['schema'] == 'tdpcs-v4-config-1' and conf['version'] == VERSION, 'configuration schema/version mismatch')
     demand(conf['mode'] in ('reuse', 'infer', 'train', 'benchmark'), 'explicit mode required')
+    demand(isinstance(conf.get('resources', {}), dict), 'resources must be an object')
+    conf['resources'] = resource_settings(conf.get('resources'))
+    demand(conf['mode'] != 'benchmark' or conf['resources'] == DEFAULT_RESOURCES,
+           'frozen benchmark requires the default resource budgets')
     demand(conf['arms'] and len(set(conf['arms'])) == len(conf['arms']) and all(a in ARMS for a in conf['arms']), 'explicit unique arms required')
     demand(type(conf['cutoff_bp']) is int and conf['cutoff_bp'] in CUTS, 'cutoff must be explicit 100/150/200/300/500')
     demand(conf.setdefault('control_mode', 'annotate') in ('annotate', 'filter'), 'explicit NC4 decision mode required')
@@ -211,7 +215,7 @@ def run_samples(conf, out):
     from models_v4 import decide
     from negctrl_v4 import compare
     from runtime_log import measure_python
-    bound = Bound(conf['input_manifest'])
+    bound = Bound(conf['input_manifest'], maximum_bytes=conf['resources']['input_bytes'])
     samples, libs = samples_from(bound, conf)
     policy, scope = load_scope(bound, conf['policy'], conf['taxonomy'])
     all_features, all_predictions, den, contracts = {}, {}, {}, {}
@@ -346,12 +350,13 @@ def main(argv=None):
         if args.plan:
             print(json.dumps(dict(status='VALID_PLAN', config=conf, no_tools_started=True, no_outputs_created=True), indent=2))
             return 0
-        limits(conf['threads'])
+        effective_resources = limits(conf['threads'], conf['resources'])
         out = Path(conf['output'])
         out.mkdir(parents=True, exist_ok=False)
         started = time.monotonic()
         with run_lock(out):
             atomic_json(out/'resolved_config.json', conf)
+            atomic_json(out/'RESOURCE_LIMITS.json', effective_resources)
             atomic_json(out/'STATUS.json', dict(status='RUNNING', version=VERSION, started_at=now()))
             try:
                 status = run_training(conf, out) if conf['mode']=='train' else run_benchmark(conf, out) if conf['mode']=='benchmark' else run_samples(conf, out)

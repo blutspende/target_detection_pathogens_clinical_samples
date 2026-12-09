@@ -23,11 +23,11 @@ class RuntimeTempProtection(unittest.TestCase):
         self.port = self.allowed / 'port'
         self.out.mkdir(parents=True)
         self.outside.mkdir()
-        # Narrow the real guard to synthetic roots. Never alter the shared PB.
+        # Narrow the real guard to synthetic roots.
         for target, value in (
             ('guard_v4.ROOT', self.base / 'guard_root'),
             ('guard_v4.RUN_ROOTS', (self.allowed,)),
-            ('runtime_log.PB', self.port),
+            ('runtime_log.RUNTIME', self.port),
         ):
             p = patch(target, value)
             p.start()
@@ -87,11 +87,11 @@ class RuntimeTempProtection(unittest.TestCase):
     def test_parent_symlink_rejected_before_nested_directory_creation(self):
         link = self.allowed / 'linked_parent'
         link.symlink_to(self.outside, target_is_directory=True)
-        with patch('runtime_log.PB', link / 'not_created' / 'port'):
+        with patch('runtime_log.RUNTIME', link / 'not_created' / 'port'):
             self.assert_rejected_before_allocation('symlink')
 
     def test_unapproved_temp_root_rejected_before_directory_creation(self):
-        with patch('runtime_log.PB', self.outside / 'not_created' / 'port'):
+        with patch('runtime_log.RUNTIME', self.outside / 'not_created' / 'port'):
             self.assert_rejected_before_allocation('protected output')
 
     def test_new_child_directory_checked_and_cleaned_before_launch(self):

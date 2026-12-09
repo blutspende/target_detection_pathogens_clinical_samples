@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software using the repository URL and the release or commit you used."
+type: software
+title: "Target Detection of Pathogens in Clinical Samples Pipeline"
+authors:
+  - name: "tidi42"
+    website: "https://github.com/tidi42"
+repository-code: "https://github.com/blutspende/target_detection_pathogens_clinical_samples"
+url: "https://github.com/blutspende/target_detection_pathogens_clinical_samples"
+license: MIT

@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 tests/.tmp/
 runs/
+.venv/
+.r-library/
+.r-bootstrap/
+.Rhistory
+.RData
+pipeline_runs.log

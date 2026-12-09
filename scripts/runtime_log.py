@@ -8,14 +8,14 @@ import signal
 import subprocess
 import tempfile
 import time
-from guard_v4 import check_write, demand, POLICY, PB
+from guard_v4 import check_write, demand, POLICY, RUNTIME, capped_limit
 
 
 @contextmanager
 def admission(argv, outdir, stage):
-    """Cooperative PORT lock keyed by physical reference components, never source DB writes."""
+    """Cooperative checkout lock keyed by physical reference components."""
     import fcntl
-    from guard_v4 import PB, identity
+    from guard_v4 import identity
     if stage not in ('kraken2', 'blastn'):
         yield
         return
@@ -31,13 +31,13 @@ def admission(argv, outdir, stage):
     from contextlib import ExitStack
     with ExitStack() as stack:
         for dev, ino in physical:
-            path = check_write(PB/'admission'/(identity([dev,ino])+'.lock'))
+            path = check_write(RUNTIME/'admission'/(identity([dev,ino])+'.lock'))
             path.parent.mkdir(parents=True, exist_ok=True)
             f = stack.enter_context(path.open('a+'))
             try:
                 fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError as exc:
-                raise ValueError('physical reference busy in another PORT process') from exc
+                raise ValueError('physical reference busy in another process using this checkout') from exc
         with check_write(Path(outdir)/'admission.jsonl').open('a') as f:
             f.write(json.dumps(dict(stage=stage,physical_components=physical,threads_max=4,memory_limit=POLICY['address_space_bytes']))+'\n')
         yield
@@ -58,9 +58,11 @@ def run_measured(argv, outdir, stage, stdout=None, *, cwd=None, env=None):
             threads = int(argv[argv.index(flag) + 1])
     demand(1 <= threads <= 4, 'thread budget exceeded')
     # R rejects TMPDIR containing spaces even when all argv paths are quoted.
-    # Use a private PORT temporary directory; outputs may still contain spaces.
+    # Use a private checkout temporary directory; outputs may still contain spaces.
     # Guard the complete path before mkdir and again before child allocation.
-    temp_root = check_write(PB/'runtime_tmp')
+    temp_root = check_write(RUNTIME/'runtime_tmp')
+    demand(not any(c.isspace() for c in str(temp_root)),
+           'R temporary path contains whitespace; place the checkout in a path without spaces')
     temp_root.mkdir(parents=True, exist_ok=True)
     # Own the directory before any later guard/log/setup operation can fail.
     with tempfile.TemporaryDirectory(dir=check_write(temp_root), prefix='child_') as temp_name:
@@ -76,8 +78,10 @@ def run_measured(argv, outdir, stage, stdout=None, *, cwd=None, env=None):
         exit_code = None
         target_path = check_write(stdout or outdir / (stage + '.stdout.txt'))
         def child_setup():
-            resource.setrlimit(resource.RLIMIT_AS, (POLICY['address_space_bytes'], POLICY['address_space_bytes']))
-            resource.setrlimit(resource.RLIMIT_CPU, (POLICY['timeout_seconds'], POLICY['timeout_seconds']))
+            for kind, requested in ((resource.RLIMIT_AS, POLICY['address_space_bytes']),
+                                    (resource.RLIMIT_CPU, POLICY['timeout_seconds'])):
+                cap = capped_limit(requested, resource.getrlimit(kind)[0])
+                resource.setrlimit(kind, (cap, cap))
         try:
             with admission(argv, outdir, stage), target_path.open('x+') as target, check_write(outdir / (stage + '.stderr.txt')).open('x') as err:
                 proc = subprocess.Popen(argv, stdout=target, stderr=err, cwd=cwd or outdir,

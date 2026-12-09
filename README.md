@@ -6,14 +6,15 @@ TDPCS counts unique supporting read IDs and their agreement after the declared t
 
 ## Getting started
 
-Use Linux with Python 3, NumPy, SciPy, and R with `jsonlite` and `lme4`. Inference also requires explicitly configured classifier/host-removal tools, reference databases, taxonomy, and compatible trained models. These resources are supplied separately.
+Follow the [installation guide](INSTALLATION.md) for the pinned Python/R environment. New-read inference also needs classifier/host-removal tools, databases, taxonomy and compatible trained models; see [sources and model availability](docs/RESOURCES.md).
 
 ```bash
 python3 -B scripts/tdpcs_v4.py --version
 python3 -B scripts/tdpcs_v4.py --help
+python3 -B scripts/run_demo.py --output runs/demo --mode reuse
 ```
 
-Copy `config/reuse.example.json`, replace its placeholder paths, and follow the [configuration guide](docs/CONFIGURATION.md). Paths resolve relative to the configuration file. Choose a new output directory under this checkout's `runs/`.
+The [offline demos](docs/DEMO.md) include expected outputs and an optional run with actual classifiers on artificial reads. For your own inputs, copy `config/reuse.example.json`, replace its placeholders, and follow the [configuration guide](docs/CONFIGURATION.md). Paths resolve relative to the config; choose a fresh output directory under `runs/` and assess the configurable [resource budgets](docs/RESOURCE_LIMITS.md).
 
 ```bash
 python3 -B scripts/tdpcs_v4.py --config /absolute/path/to/config.json --plan
@@ -35,3 +36,7 @@ The tests cover synthetic acquisition, sample-taxon models, control handling, an
 ## Author
 
 [tidi42](https://github.com/tidi42)
+
+## License and citation
+
+[MIT License](LICENSE). Citation metadata are in [CITATION.cff](CITATION.cff); include the release or commit you used. Historical implementation records are identified in [docs/port](docs/port/README.md).

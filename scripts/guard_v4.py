@@ -12,8 +12,11 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT.parent
 PB = PROJECT / 'revision/port/B41'
+RUNTIME = ROOT / 'runs/.runtime'
 VERSION = (ROOT / 'VERSION').read_text().strip()
 NAME = 'Revision-v' + VERSION
+DEFAULT_RESOURCES = dict(input_bytes=3_000_000_000,
+                         address_space_bytes=15_000_000_000, timeout_seconds=1740)
 POLICY = dict(threads_max=4, address_space_bytes=15_000_000_000,
               timeout_seconds=1740, no_network=True, no_automatic_install=True)
 RUN_ROOTS = (ROOT / 'runs', PB)
@@ -98,19 +101,42 @@ def table(path, rows, fields=None, delimiter='\t'):
 
 def deadline_exceeded(signum, frame):
     """Raise through active subprocess/lock contexts so their cleanup runs."""
-    raise TimeoutError('PORT invocation wall deadline exceeded')
+    raise TimeoutError('Pipeline invocation wall deadline exceeded')
 
 
-def limits(threads=1):
+def resource_settings(value=None):
+    """Resolve explicit positive budgets without changing process limits."""
+    value = {} if value is None else value
+    demand(isinstance(value, dict) and not set(value) - DEFAULT_RESOURCES.keys(),
+           'unknown resource settings; use input_bytes, address_space_bytes, timeout_seconds')
+    result = dict(DEFAULT_RESOURCES, **value)
+    for key, amount in result.items():
+        maximum = 2**31 - 1 if key == 'timeout_seconds' else 2**63 - 1
+        demand(type(amount) is int and 0 < amount <= maximum,
+               'resource ' + key + ' must be a positive integer within the OS limit')
+    return result
+
+
+def capped_limit(requested, current):
+    """Respect an inherited scheduler/container/parent limit."""
+    return min(requested, current) if current != resource.RLIM_INFINITY else requested
+
+
+def limits(threads=1, resources=None):
     demand(type(threads) is int and 1 <= threads <= 4, 'threads must be 1..4')
+    settings = resource_settings(resources)
+    POLICY.update({k: settings[k] for k in ('address_space_bytes', 'timeout_seconds')})
     for key in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'BLIS_NUM_THREADS'):
         os.environ[key] = '1'
     cap = POLICY['address_space_bytes']
     old = resource.getrlimit(resource.RLIMIT_AS)
-    resource.setrlimit(resource.RLIMIT_AS, (min(cap, old[0]) if old[0] > 0 else cap, old[1]))
+    resource.setrlimit(resource.RLIMIT_AS, (capped_limit(cap, old[0]), old[1]))
     os.nice(max(0, 10 - os.getpriority(os.PRIO_PROCESS, 0)))
     signal.signal(signal.SIGALRM, deadline_exceeded)
     signal.alarm(POLICY['timeout_seconds'])
+    return dict(requested=settings, effective_address_space_bytes=resource.getrlimit(resource.RLIMIT_AS)[0],
+                threads_max=4, invocation_wall_seconds=settings['timeout_seconds'],
+                child_cpu_seconds=settings['timeout_seconds'])
 
 
 @contextmanager
@@ -128,9 +154,12 @@ def run_lock(out):
 class Bound:
     """Hash each input once, reject changed bytes/stat on every later access."""
     def __init__(self, manifest, maximum_bytes=3_000_000_000):
+        demand(type(maximum_bytes) is int and maximum_bytes > 0, 'positive input budget required')
         self.manifest_path = Path(manifest).resolve()
         self.manifest = json.loads(self.manifest_path.read_text())
         self.entries = unique(self.manifest['files'], lambda e: str(self.resolve(e['path'])), 'manifest input')
+        demand(all(type(e['size_bytes']) is int and e['size_bytes'] >= 0 for e in self.entries.values()),
+               'manifest sizes must be nonnegative integers')
         demand(sum(e['size_bytes'] for e in self.entries.values()) <= maximum_bytes, 'input budget exceeded')
         self.opened, self.verified = set(), {}
 
